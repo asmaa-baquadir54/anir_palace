@@ -1,0 +1,17 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+
+class ServiceSupplementaire extends Model
+{
+    protected $fillable=[
+        'sejour_id',
+        'nom_service',
+        'prix'
+    ];
+    public function sejour(){
+        return $this->belongsTo(Sejour::class,'sejour_id');
+    }
+}

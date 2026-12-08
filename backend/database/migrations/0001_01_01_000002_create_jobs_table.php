@@ -35,16 +35,16 @@ return new class extends Migration
         });
 
         Schema::create('failed_jobs', function (Blueprint $table) {
-            $table->id();
-            $table->string('uuid')->unique();
-            $table->string('connection');
-            $table->string('queue');
-            $table->longText('payload');
-            $table->longText('exception');
-            $table->timestamp('failed_at')->useCurrent();
+    $table->id();
+    $table->string('uuid')->unique();
+    $table->string('connection', 50);
+    $table->string('queue', 50);
+    $table->longText('payload');
+    $table->longText('exception');
+    $table->timestamp('failed_at')->useCurrent();
 
-            $table->index(['connection', 'queue', 'failed_at']);
-        });
+    $table->index(['connection', 'queue', 'failed_at'], 'failed_jobs_connection_queue_failed_at_index');
+});
     }
 
     /**

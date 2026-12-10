@@ -3,6 +3,8 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use App\Models\Client;
+use App\Models\Chambre;
 
 class Reservation extends Model
 {

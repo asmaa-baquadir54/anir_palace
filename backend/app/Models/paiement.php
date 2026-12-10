@@ -3,8 +3,9 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
-
-class paiement extends Model
+use App\Models\Facture;
+    
+class Paiement extends Model
 {
     protected $fillable=[
         'facture_id',

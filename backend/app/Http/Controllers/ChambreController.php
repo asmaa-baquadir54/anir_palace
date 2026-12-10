@@ -12,17 +12,12 @@ class ChambreController extends Controller
      */
     public function index()
     {
-        //
+        $chambres = Chambre::with('typeChambres')->get();
+        return response()->json($chambres);
     }
-
     /**
      * Show the form for creating a new resource.
      */
-    public function create()
-    {
-        //
-    }
-
     /**
      * Store a newly created resource in storage.
      */
@@ -42,10 +37,6 @@ class ChambreController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(Chambre $chambre)
-    {
-        //
-    }
 
     /**
      * Update the specified resource in storage.

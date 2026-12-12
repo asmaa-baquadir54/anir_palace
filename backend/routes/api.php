@@ -11,6 +11,8 @@ use App\Http\Controllers\ReservationController;
 use App\Http\Controllers\PaiementController;
 use App\Http\Controllers\FactureController;
 use App\Http\Controllers\UserController;
+use App\Http\Controllers\SejourController;
+use App\Http\Controllers\ServiceSupplementaireController;
 
 Route::get('/user', function (Request $request) {
     return $request->user();
@@ -24,5 +26,7 @@ Route::apiResources(['chambres' => ChambreController::class,
                     'reservations' => ReservationController::class,
                     'paiements' => PaiementController::class,
                     'factures' => FactureController::class,
-                    'users' => UserController::class
+                    'users' => UserController::class,
+                    'sejours' => SejourController::class,
+                    'serviceSupplementaires' => ServiceSupplementaireController::class,
 ]);

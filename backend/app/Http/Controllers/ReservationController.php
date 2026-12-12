@@ -4,62 +4,97 @@ namespace App\Http\Controllers;
 
 use App\Models\Reservation;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 
 class ReservationController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
+    // Afficher toutes les réservations
     public function index()
     {
-        //
+        $reservations = Reservation::with(['client', 'chambre'])->get();
+
+        return response()->json($reservations);
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
-    {
-        //
-    }
-
-    /**
-     * Store a newly created resource in storage.
-     */
+    // Ajouter une réservation
     public function store(Request $request)
     {
-        //
+        $validated = $request->validate([
+            'date_arrivee' => 'required|date',
+            'date_depart' => 'required|date|after:date_arrivee',
+            'nbr_personnes' => 'required|integer|min:1',
+            'statut' => [
+                'required',
+                Rule::in([
+                    'EN_ATTENTE',
+                    'CONFIRMEE',
+                    'ANNULEE',
+                    'TERMINEE'
+                ])
+            ],
+            'client_id' => 'required|exists:clients,id',
+            'chambre_id' => 'required|exists:chambres,id',
+        ]);
+
+        $validated['date_creation'] = now();
+
+        $reservation = Reservation::create($validated);
+
+        return response()->json($reservation, 201);
     }
 
-    /**
-     * Display the specified resource.
-     */
+    // Afficher une réservation
     public function show(Reservation $reservation)
     {
-        //
+        $reservation->load(['client', 'chambre']);
+
+        return response()->json($reservation);
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(Reservation $reservation)
-    {
-        //
-    }
-
-    /**
-     * Update the specified resource in storage.
-     */
+    // Modifier une réservation
     public function update(Request $request, Reservation $reservation)
     {
-        //
+        $request->merge([
+            'date_arrivee' => $request->input(
+                'date_arrivee',
+                $reservation->date_arrivee
+            ),
+            'date_depart' => $request->input(
+                'date_depart',
+                $reservation->date_depart
+            ),
+        ]);
+
+        $validated = $request->validate([
+            'date_arrivee' => 'required|date',
+            'date_depart' => 'required|date|after:date_arrivee',
+            'nbr_personnes' => 'sometimes|required|integer|min:1',
+            'statut' => [
+                'sometimes',
+                'required',
+                Rule::in([
+                    'EN_ATTENTE',
+                    'CONFIRMEE',
+                    'ANNULEE',
+                    'TERMINEE'
+                ])
+            ],
+            'client_id' => 'sometimes|required|exists:clients,id',
+            'chambre_id' => 'sometimes|required|exists:chambres,id',
+        ]);
+
+        $reservation->update($validated);
+
+        return response()->json($reservation);
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
+    // Supprimer une réservation
     public function destroy(Reservation $reservation)
     {
-        //
+        $reservation->delete();
+
+        return response()->json([
+            'message' => 'Réservation supprimée avec succès'
+        ]);
     }
 }

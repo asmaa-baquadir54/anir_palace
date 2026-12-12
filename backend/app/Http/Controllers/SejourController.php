@@ -7,59 +7,68 @@ use Illuminate\Http\Request;
 
 class SejourController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
+    // Afficher tous les séjours
     public function index()
     {
-        //
+        $sejours = Sejour::with('reservation')->get();
+
+        return response()->json($sejours);
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
-    {
-        //
-    }
-
-    /**
-     * Store a newly created resource in storage.
-     */
+    // Ajouter un séjour
     public function store(Request $request)
     {
-        //
+        $validated = $request->validate([
+            'reservation_id' => 'required|exists:reservations,id',
+            'dateArrivee' => 'required|date',
+            'dateDepart' => 'nullable|date|after:dateArrivee',
+        ]);
+
+        $sejour = Sejour::create($validated);
+
+        return response()->json($sejour, 201);
     }
 
-    /**
-     * Display the specified resource.
-     */
+    // Afficher un séjour
     public function show(Sejour $sejour)
     {
-        //
+        $sejour->load('reservation');
+
+        return response()->json($sejour);
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(Sejour $sejour)
-    {
-        //
-    }
-
-    /**
-     * Update the specified resource in storage.
-     */
+    // Modifier un séjour
     public function update(Request $request, Sejour $sejour)
     {
-        //
+        $request->merge([
+            'dateArrivee' => $request->input(
+                'dateArrivee',
+                $sejour->dateArrivee
+            ),
+            'dateDepart' => $request->input(
+                'dateDepart',
+                $sejour->dateDepart
+            ),
+        ]);
+
+        $validated = $request->validate([
+            'reservation_id' => 'sometimes|required|exists:reservations,id',
+            'dateArrivee' => 'required|date',
+            'dateDepart' => 'nullable|date|after:dateArrivee',
+        ]);
+
+        $sejour->update($validated);
+
+        return response()->json($sejour);
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
+    // Supprimer un séjour
     public function destroy(Sejour $sejour)
     {
-        //
+        $sejour->delete();
+
+        return response()->json([
+            'message' => 'Séjour supprimé avec succès'
+        ]);
     }
 }

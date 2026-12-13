@@ -16,7 +16,7 @@ return new class extends Migration
             $table->foreignId('sejour_id')->constrained('sejours')->onDelete('cascade');
             $table->dateTime('date_emission');
             $table->float('montant_total');
-            $table->string('statut')->default('non payée');
+            $table->string('statut')->default('NON_PAYEE');
             $table->timestamps();
         });
     }

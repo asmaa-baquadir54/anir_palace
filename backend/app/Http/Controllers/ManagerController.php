@@ -12,47 +12,75 @@ class ManagerController extends Controller
      */
     public function index()
     {
-        //
+        $managers = Manager::all();
+        return response()->json($managers);
     }
 
     /**
      * Show the form for creating a new resource.
      */
-    public function create()
-    {
-        //
-    }
-
     /**
      * Store a newly created resource in storage.
      */
     public function store(Request $request)
     {
-        //
+        $validated = $request->validate([
+            'user_id' => 'required|integer|exists:users,id,role,manager|unique:managers,user_id',
+            'matricule' => 'required|string|max:20|unique:managers,matricule',
+            'nom' => 'required|string|max:60',
+            'prenom' => 'required|string|max:60',
+            'telephone' => 'required|string|max:20',
+        ]);
+
+        $manager = Manager::create($validated);
+        $manager->load('user');
+        return response()->json([
+            'message' => 'Manager créé avec succès',
+            'data' => $manager,
+        ], 201);
     }
 
     /**
      * Display the specified resource.
      */
-    public function show(Manager $manager)
+    public function show(string $id)
     {
-        //
+        $manager = Manager::with('user')->find($id);
+
+        if (!$manager) {
+            return response()->json([
+                'message' => 'Manager introuvable',
+            ], 404);
+        }
+
+        return response()->json([
+            'data' => $manager,
+        ], 200);
     }
 
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(Manager $manager)
-    {
-        //
-    }
 
     /**
      * Update the specified resource in storage.
      */
     public function update(Request $request, Manager $manager)
     {
-        //
+        $validated = $request->validate([
+            'user_id' => 'sometimes|required|integer|exists:users,id,role,manager|unique:managers,user_id,' . $manager->id,
+            'matricule' => 'sometimes|required|string|max:20|unique:managers,matricule,' . $manager->id,
+            'nom' => 'sometimes|required|string|max:60',
+            'prenom' => 'sometimes|required|string|max:60',
+            'telephone' => 'sometimes|required|string|max:20',
+        ]);
+
+        $manager->update($validated);
+        $manager->load('user');
+        return response()->json([
+            'message' => 'Manager mis à jour avec succès',
+            'data' => $manager,
+        ], 200);
     }
 
     /**
@@ -60,6 +88,10 @@ class ManagerController extends Controller
      */
     public function destroy(Manager $manager)
     {
-        //
+        $manager->delete();
+
+        return response()->json([
+            'message' => 'Manager supprimé avec succès',
+        ], 200);
     }
 }

@@ -56,7 +56,7 @@ class UserController extends Controller
                 Rule::ignore($user->id),
             ],
             'password' => 'sometimes|required|string|min:8',
-            'role' => 'sometimes|required|string|in:admin,manager,receptionniste,client',
+            'role' => 'sometimes|required|string|in:manager,receptionniste,client',
         ]);
 
         if (isset($validated['password'])) {

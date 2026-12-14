@@ -42,21 +42,12 @@ class ReciptionnisteController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(string $id)
+    public function show(Reciptionniste $reciptionniste)
     {
-        $reciptionneste =Reciptionniste::find($id);
-
-        if (!$reciptionneste) {
-            return response()->json([
-                'message' => 'Réceptionniste introuvable',
-            ], 404);
-        }
-        else {
-            return response()->json([
-                'data' => $reciptionneste,
-            ], 200);
-        }
+        $reciptionniste->load('user');
+        return response()->json($reciptionniste);
     }
+
 
     /**
      * Show the form for editing the specified resource.

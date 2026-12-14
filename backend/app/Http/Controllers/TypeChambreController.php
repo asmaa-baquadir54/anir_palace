@@ -40,17 +40,9 @@ class TypeChambreController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(string $id)
+    public function show(TypeChambre $typechambre)
     {
-        $typeChambre= TypeChambre::find($id);
-        if (!$typeChambre){
-            return response()->json([
-                'message'=>'Type de chambre introuvable'
-            ], 404);
-        }
-        return response()->json([
-            'data' => $typeChambre
-        ], 200);
+        return response()->json($typechambre);
     }
 
     /**

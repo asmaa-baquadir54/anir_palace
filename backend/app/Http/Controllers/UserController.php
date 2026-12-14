@@ -36,19 +36,15 @@ class UserController extends Controller
         ], 201);
     }
 
-    public function show(string $id)
+    public function show(User $user)
     {
-        $user = User::find($id);
-
-        if (!$user) {
-            return response()->json([
-                'message' => 'Utilisateur introuvable'
-            ], 404);
-        }
-
-        return response()->json([
-            'data' => $user
-        ], 200);
+        match ($user->role){
+            'client' =>$user->load('client'),
+            'reciptionniste' =>$user->load('reciptionniste'),
+            'manager' =>$user->load('manager'),
+            default => null
+        };
+        return response()->json($user);
     }
 
     public function update(Request $request, User $user)

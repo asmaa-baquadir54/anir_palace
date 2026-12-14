@@ -43,21 +43,11 @@ class ClientController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(string $id)
+    public function show(Client $client)
     {
-        $client = Client::with('user')->find($id);
-
-    if (!$client) {
-        return response()->json([
-            'message' => 'Client introuvable',
-        ], 404);
+        $client->load('user');
+        return response()->json($client);
     }
-
-    return response()->json([
-        'data' => $client,
-    ], 200);
-    }
-
     /**
      * Show the form for editing the specified resource.
      */

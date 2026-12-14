@@ -25,7 +25,7 @@ class ChambreController extends Controller
     {
     $validated = $request->validate([
         'etage' => 'required|integer|min:0',
-        'etat' => 'required|string|max:50',
+        'etat' => 'required|string|max:50|in:disponible,occupe,maintenance,nettoyage',
         'typechambre_id' => 'required|integer|exists:type_chambres,id',
         ]);
 
@@ -41,19 +41,11 @@ class ChambreController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(string $id)
+    public function show(Chambre $chambre)
 {
-    $chambre = Chambre::with('typeChambres')->find($id);
+    $chambre->load('typeChambres');
 
-    if (!$chambre) {
-        return response()->json([
-            'message' => 'Chambre introuvable',
-        ], 404);
-    }
-
-    return response()->json([
-        'data' => $chambre,
-    ], 200);
+    return response()->json($chambre);
 }
 
     /**

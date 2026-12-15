@@ -23,7 +23,7 @@ class UserController extends Controller
             'name' => 'required|string|max:255',
             'email' => 'required|string|email|max:255|unique:users',
             'password' => 'required|string|min:8',
-            'role' => 'required|string|in:admin,manager,receptionniste,client',
+            'role' => 'required|string|in:manager,receptionniste,client',
         ]);
 
         $validated['password'] = Hash::make($validated['password']);

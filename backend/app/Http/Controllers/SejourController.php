@@ -12,7 +12,7 @@ class SejourController extends Controller
     {
         $sejours = Sejour::with('reservation')->get();
 
-        return response()->json($sejours);
+        return response()->json(['data' => $sejours]);
     }
 
     // Ajouter un séjour

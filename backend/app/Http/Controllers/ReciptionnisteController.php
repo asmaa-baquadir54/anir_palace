@@ -12,8 +12,8 @@ class ReciptionnisteController extends Controller
      */
     public function index()
     {
-        $reciptionnistes=Reciptionniste::all();
-        return response()->json($reciptionnistes);
+        $reciptionnistes=Reciptionniste::with('user')->get();
+        return response()->json(['data' => $reciptionnistes]);
     }
 
     /**

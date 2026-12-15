@@ -13,7 +13,7 @@ class TypeChambreController extends Controller
     public function index()
     {
         $typesChambres = TypeChambre::all();
-        return response()->json($typesChambres);
+        return response()->json(['data' => $typesChambres]);
     }
 
     /**

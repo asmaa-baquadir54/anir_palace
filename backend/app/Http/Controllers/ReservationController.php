@@ -13,7 +13,7 @@ class ReservationController extends Controller
     {
         $reservations = Reservation::with(['client', 'chambre'])->get();
 
-        return response()->json($reservations);
+        return response()->json(['data' => $reservations]);
     }
 
     // Ajouter une réservation
@@ -26,10 +26,10 @@ class ReservationController extends Controller
             'statut' => [
                 'required',
                 Rule::in([
-                    'EN_ATTENTE',
-                    'CONFIRMEE',
-                    'ANNULEE',
-                    'TERMINEE'
+                    'en_attente',
+                    'confirmee',
+                    'annulee',
+                    'terminee'
                 ])
             ],
             'client_id' => 'required|exists:clients,id',
@@ -73,10 +73,10 @@ class ReservationController extends Controller
                 'sometimes',
                 'required',
                 Rule::in([
-                    'EN_ATTENTE',
-                    'CONFIRMEE',
-                    'ANNULEE',
-                    'TERMINEE'
+                    'en_attente',
+                    'confirmee',
+                    'annulee',
+                    'terminee'
                 ])
             ],
             'client_id' => 'sometimes|required|exists:clients,id',

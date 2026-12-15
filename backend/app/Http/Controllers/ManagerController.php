@@ -7,59 +7,57 @@ use Illuminate\Http\Request;
 
 class ManagerController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
     public function index()
     {
-        //
+        $managers = Manager::with('user')->get();
+        return response()->json(['data' => $managers]);
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
-    {
-        //
-    }
-
-    /**
-     * Store a newly created resource in storage.
-     */
     public function store(Request $request)
     {
-        //
+        $validated = $request->validate([
+            'user_id' => 'required|integer|exists:users,id,role,manager|unique:managers,user_id',
+            'matricule' => 'required|string|max:20|unique:managers,matricule',
+        ]);
+
+        $manager = Manager::create($validated);
+
+        return response()->json([
+            'message' => 'Manager créé avec succès',
+            'data' => $manager->load('user'),
+        ], 201);
     }
 
-    /**
-     * Display the specified resource.
-     */
     public function show(Manager $manager)
     {
-        //
+        $manager = Manager::load('user');
+
+        if (!$manager) {
+            return response()->json(['message' => 'Manager introuvable'], 404);
+        }
+
+        return response()->json(['data' => $manager]);
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(Manager $manager)
-    {
-        //
-    }
-
-    /**
-     * Update the specified resource in storage.
-     */
     public function update(Request $request, Manager $manager)
     {
-        //
+        $validated = $request->validate([
+            'user_id' => 'sometimes|required|integer|exists:users,id,role,manager|unique:managers,user_id,' . $manager->id,
+            'matricule' => 'sometimes|required|string|max:20|unique:managers,matricule,' . $manager->id,
+        ]);
+
+        $manager->update($validated);
+
+        return response()->json([
+            'message' => 'Manager mis à jour avec succès',
+            'data' => $manager->load('user'),
+        ]);
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
     public function destroy(Manager $manager)
     {
-        //
+        $manager->delete();
+
+        return response()->json(['message' => 'Manager supprimé avec succès']);
     }
 }

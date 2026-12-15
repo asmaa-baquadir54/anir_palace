@@ -12,8 +12,8 @@ class ClientController extends Controller
      */
     public function index()
     {
-        $clients = Client::all();
-        return response()->json($clients);
+        $clients = Client::with('user')->get();
+        return response()->json(['data' => $clients]);
     }
 
     /**

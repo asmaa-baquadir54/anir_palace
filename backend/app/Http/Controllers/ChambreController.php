@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Models\Chambre;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
+
 
 class ChambreController extends Controller
 {
@@ -13,7 +15,7 @@ class ChambreController extends Controller
     public function index()
     {
         $chambres = Chambre::with('typeChambres')->get();
-        return response()->json($chambres);
+        return response()->json(['data' => $chambres]);
     }
     /**
      * Show the form for creating a new resource.
@@ -25,7 +27,8 @@ class ChambreController extends Controller
     {
     $validated = $request->validate([
         'etage' => 'required|integer|min:0',
-        'etat' => 'required|string|max:50|in:disponible,occupe,maintenance,nettoyage',
+        'etat' =>['required','string','max:50',
+        Rule::in(['disponible','occupe','maintenance','nettoyage'])],
         'typechambre_id' => 'required|integer|exists:type_chambres,id',
         ]);
 

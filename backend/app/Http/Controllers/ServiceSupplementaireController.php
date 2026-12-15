@@ -12,7 +12,7 @@ class ServiceSupplementaireController extends Controller
     {
         $services = ServiceSupplementaire::with('sejour')->get();
 
-        return response()->json($services);
+        return response()->json(['data' => $services]);
     }
 
     // Ajouter un service
